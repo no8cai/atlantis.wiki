@@ -97,7 +97,7 @@
 * As a logged in user, I want to be able to edit my cart by adding or removing product.
   * When I'm on the `/profile/cart`:
     * I can click "remove" to remove the item, and add item in the product page
-      * So that I can go through my though about what I want to buy. 
+      * So that I can go through about what I want to buy. 
 
 ### Deleting Cart
 
