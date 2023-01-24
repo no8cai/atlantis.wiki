@@ -48,7 +48,7 @@
       * So that I can have my product listed.
 
 
-### Viewing Projects
+### Viewing Products
 
 * As a logged in/out user, I want to be able to view all of the most recent products posted.
   * When I'm on the `/` page:
