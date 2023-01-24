@@ -23,7 +23,7 @@
  * Logged in users can delete their own reviews
 
 ## Bonus Features
-### 7. filtering
+### 7. Filtering
  * All users will be able to list products by category
 ### 8. Searching
  * All users will be able to search key word in products
