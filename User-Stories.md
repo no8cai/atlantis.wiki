@@ -40,124 +40,101 @@
 
 ## 
 
-### Create Project
+### Create a Product
 
-* As a logged in user, I want to be able to create new projects.
-  * When I'm on the `/createproject' page:
+* As a logged in user, I want to be able to create new product.
+  * When I'm on the `/createproduct' page:
     * I can create and submit a new project to the main page:
-      * So that I can have my project potentially funded.
+      * So that I can have my product listed.
 
 
 ### Viewing Projects
 
-* As a logged in/out user, I want to be able to view all of the most recent projects posted.
-  * When I'm on the `/discover` page:
-    * I can view all of the projects available to fund or that were funded:
-      * So that I can read and interact with all of the projects listed.
-      
-* As a logged in/out user, I want to be able to view a single project and its updates and comments.
-  * When I'm on the `/projects/:projectId` page:
-    * I can view the content of the Project, as well as the associated comments and updates.
-      * So that I can read the project details and interact with the comments when logged in.
-
-### Updating Projects
-
-* As a logged in user, I want to be able to edit my Projects by clicking an Edit button associated with the Project.
-  * When I'm on the `/editproject/:projectId`:
-    * I can click "Edit" to make permanent changes to Project I have posted.
-      * So that I can fix any errors I make in my Project.
-
-### Deleting Project
-
-* As a logged in user, I want to be able to delete my Project by clicking a Delete button associated with the Project.
-  * When I'm on the `/editproject/:projectId`:
-    * I can click "Delete" to permanently delete a Project I have posted.
-      * So that when I realize my project may not be funded or any other issue arises I can delete my project.
-
-## 
-
-### Create Pledge
-
-* As a logged in user, I want to be able to create new pledges to other users projects.
-  * When I'm on the `/projects/:projectId/createpledges` page:
-    * I can create and submit a new pledge to the project page:
-      * So that I can fund others projects that I beleive in.
-
-
-### Viewing Pledges
-
-* As a logged in user, I want to be able to view all of the most recent projects I Pledged to.
-  * When I'm on the `/profile/pledges` page:
-    * I can view all of the projects I have pledged to:
-      * So that I can read and interact with all of the projects listed.
-      
-
-### Updating Pledges
-
-* As a logged in user, I want to be able to edit my Pledges by clicking an Edit button associated with the Pledge to the associated project.
-  * When I'm on the `/projects/:projectId/editpledges/pledgeId`:
-    * I can click "Edit" to make permanent changes to Pledge I have posted.
-      * So that I can fix any errors I make in my Pledge.
-
-### Deleting Pledge
-
-* As a logged in user, I want to be able to delete my Pledge by clicking a Delete button associated with the Project.
-  * When I'm on the `/profile/pledges`:
-    * I can click "Delete" to permanently delete a Pledge I have posted.
-      * So that if I realize I dont want to pledge anymore to a particular project I can cancel the pledge.
-
-## 
-
-### Create Rewards
-
-* As a Project owner, I want to be able to create Rewards to users that pledge to my Project.
-  * When I'm on the `/createreward/:projectId' page:
-    * I can create and submit a new reward to the reward page:
-      * So that I can incentivise other users to pledge to my project.
-
-
-### Viewing Rewards
-
-* As a logged in/out user, I want to be able to view all of the Rewards associated with any particular project.
-  * When I'm on the `/profile/:rewardId/rewards` page:
-    * I can view all of the Rewards:
-      * So that I can read all of the tiers for different amounts pledged.
-      
-
-### Updating Rewards
-
-* As a logged in user, I want to be able to edit my Rewards by clicking an Edit button .
-  * When I'm on the `/profile/:rewardId/rewards`:
-    * I can click "Edit" to make permanent changes to the Rewards I have posted.
-      * So that I can fix any errors I make in my Rewards.
-
-### Deleting Rewards
-
-* As a logged in user, I want to be able to delete my Rewards by clicking a Delete button associated with the Project.
-  * When I'm on the `/profile/:rewardId/rewards`:
-    * I can click "Delete" to permanently delete any Rewards I have posted.
-      * So that if I realize I dont want a certain tier of Rewards I can remove them.
-
-## 
-
-
-
-### Search and Filter
-
-* As a logged in/out user, I want to be able to search for different projects.
+* As a logged in/out user, I want to be able to view all of the most recent products posted.
   * When I'm on the `/` page:
-    * On click I should be able to search for any project :
-      * So that I can find particular projects I may be interested in.
-
-* As a logged in/out user, I want to be able to filter projects on predefined categories.
-  * When I'm on the `/` page:
-    * On click I should be able to filter all projects of a certain category :
-      * So that I can find particular projects I may be interested in.
-
-### Profile Page
-
-* As a logged in user, I want to be able to view my profile page.
-  * When I'm on the `/profile` page:
-    * On click I should be able to see my created projects and pledges associated with other projects :
-      * So that I can view or edit all associated projects.
+    * I can view all of the products available to buy:
+      * So that I can read and interact with all of the product listed.
       
+* As a logged in/out user, I want to be able to view a single product.
+  * When I'm on the `/products/:productId` page:
+    * I can view the content of a single Product.
+      * So that I can read the product details and interact with the review when logged in.
+
+### Updating Products
+
+* As a logged in user, I want to be able to edit my Product by clicking an Edit button associated with the Project.
+  * When I'm on the `/editproduct/:productId`:
+    * I can click "Edit" to make permanent changes to Product I have posted.
+      * So that I can fix any errors I make in my Product.
+
+### Deleting Product
+
+* As a logged in user, I want to be able to delete my Product by clicking a Delete button associated with the Product.
+  * When I'm on the `/editproduct/:productId`:
+    * I can click "Delete" to permanently delete a Product I have posted.
+      * So that when I realize my product may not be available I can delete my project.
+
+## 
+
+### Create Cart
+
+* As a logged in user, I want to be able to put products to my cart.
+  * When I'm on the `/projects/:projectId/cart` page:
+    * I can add a new product to the cart:
+      * So that I can order these items when I checkout.
+
+
+### Viewing Cart
+
+* As a logged in user, I want to be able to view all of the cart items.
+  * When I'm on the `/profile/cart` page:
+    * I can view all of the products I have put in:
+      * So that I can read and interact with all of the items listed.
+      
+
+### Updating Cart
+
+* As a logged in user, I want to be able to edit my cart by adding or removing product.
+  * When I'm on the `/profile/cart`:
+    * I can click "remove" to remove the item, and add item in the product page
+      * So that I can go through my though about what I want to buy. 
+
+### Deleting Cart
+
+* As a logged in user, I want to be able empty my cart.
+  * When I'm on the `/profile/cart`:
+    * I can click "remove" to revmoe all the items in the cart.
+      * So that I will not buy anthing.
+
+## 
+
+### Create Order
+
+* As a buyer, I want to be able to create order with items in cart.
+  * When I'm on the `/createorders' page:
+    * I can create and submit a new order to the order page:
+      * So that I can submit order for my purchase.
+
+
+### Viewing Order
+
+* As a logged in/out user, I want to be able to view all of orders I have been made.
+  * When I'm on the `/profile/orders` page:
+    * I can view all of the orders:
+      * So that I can read all of the tiers for different orders.
+      
+
+### Updating Order
+
+* As a logged in user, I want to be able to edit my Order by clicking an Edit button .
+  * When I'm on the `/profile/orders/orderId`:
+    * I can click "Edit" to make permanent changes to the order I have posted in a certain time frame.
+      * So that I can edit the item I don't what in a certain time frame.
+
+### Deleting Order
+
+* As a logged in user, I want to be able to cancel my order.
+  * When I'm on the `/profile/order`:
+    * I can click "Delete" to permanently delete any Order I have made.
+      * So that if I realize I don't want to purchase I can cancel the order .
+
