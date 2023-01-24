@@ -17,7 +17,7 @@
 ### 5. Order
  * Logged in users can move there cart to order.
  * Logged in users can view their order in the profile page.
-### 6. review
+### 6. Review
  * Logged in users can post reviews for products
  * Logged in users can edit their own reviews
  * Logged in users can delete their own reviews
