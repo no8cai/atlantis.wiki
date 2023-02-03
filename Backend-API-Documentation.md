@@ -601,3 +601,411 @@ Deletes an existing project.
       "statusCode": 404
     }
     ```
+## Cartitems
+
+###  PL1: Get all cartitems for all users 
+
+Returns all the cartitems.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/cartitems
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+        "Cartitems": [
+            {
+                  "Product": {
+                             "title":"newProduct04",
+                             "category":"production",
+                             "about": "very good",
+                             "description": "A Make 100 Product by GEMS."
+                             "price": "5000.00",
+                             "discount": "0.8",
+                             "inventory": "80",
+                              "imageUrl": "https://link.img",
+                              "style": "Modern",
+                              "color": "Black",
+                               "dimension": "10x12x23",
+                  },
+                   "User": {
+                                   "id": 1,
+                                   "name": "Superman",
+                                   "email": "john.smith@gmail.com",
+                                   "city": "Houston",
+                                   "state": "Texas",
+                                   "zipcode": "30392",
+                                }
+
+                  "userId": 1,
+                  "id": 1,
+                  "productId": 1,
+                  "quantity": 1,
+              }
+          ]
+      }
+    ```
+### PL2: Get all cartitems owned by the Current User for all their products
+
+Returns all the cartitems owned (created) by the current user.
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/cartitems/current
+  * Body: none
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    "Cartitems": [
+        {
+                  "Product": {
+                             "title":"newProduct04",
+                             "category":"production",
+                             "about": "very good",
+                             "description": "A Make 100 Product by GEMS."
+                             "price": "5000.00",
+                             "discount": "0.8",
+                             "inventory": "80",
+                              "imageUrl": "https://link.img",
+                              "style": "Modern",
+                              "color": "Black",
+                               "dimension": "10x12x23",
+                  },
+                   "User": {
+                                   "id": 1,
+                                   "name": "Superman",
+                                   "email": "john.smith@gmail.com",
+                                   "city": "Houston",
+                                   "state": "Texas",
+                                   "zipcode": "30392",
+                                }
+
+                  "userId": 1,
+                  "id": 1,
+                  "productId": 1,
+                  "quantity": 1,
+        }
+    ]
+    ```
+### PL3: Get all cartitems associated with a Product (lower priority)
+Returns all the cartitems owned (created) by the current user.
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/products/:projectId/cartitems
+  * Body: none
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "Cartitems": [
+        {
+                  "Product": {
+                             "title":"newProduct04",
+                             "category":"production",
+                             "about": "very good",
+                             "description": "A Make 100 Product by GEMS."
+                             "price": "5000.00",
+                             "discount": "0.8",
+                             "inventory": "80",
+                              "imageUrl": "https://link.img",
+                              "style": "Modern",
+                              "color": "Black",
+                               "dimension": "10x12x23",
+                  },
+                   "User": {
+                                   "id": 1,
+                                   "name": "Superman",
+                                   "email": "john.smith@gmail.com",
+                                   "city": "Houston",
+                                   "state": "Texas",
+                                   "zipcode": "30392",
+                                }
+
+                  "userId": 1,
+                  "id": 1,
+                  "productId": 1,
+                  "quantity": 1,
+        }
+      ]
+    }
+### PL4: Get details of a cartitem from an id (will need for edit page)
+Returns the details of a Cartitem specified by its id.
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/cartitems/:cartitemId
+  * Body: none
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+                  "Product": {
+                             "title":"newProduct04",
+                             "category":"production",
+                             "about": "very good",
+                             "description": "A Make 100 Product by GEMS."
+                             "price": "5000.00",
+                             "discount": "0.8",
+                             "inventory": "80",
+                              "imageUrl": "https://link.img",
+                              "style": "Modern",
+                              "color": "Black",
+                               "dimension": "10x12x23",
+                  },
+                   "User": {
+                                   "id": 1,
+                                   "name": "Superman",
+                                   "email": "john.smith@gmail.com",
+                                   "city": "Houston",
+                                   "state": "Texas",
+                                   "zipcode": "30392",
+                                }
+
+                  "userId": 1,
+                  "id": 1,
+                  "productId": 1
+                  "quantity": 1,
+    }
+    ```
+* Error response: Couldn't find a Cartitem with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+ ```json
+      {
+      "message": "Cartitem couldn't be found",
+      "statusCode": 404
+      }
+  ```
+### PL5: Create a cartitem for a Cartitem based on the Cartitem’s Id (required)
+Creates and returns a new Cartitem for a Cartitem based on the specified Id..
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/products/:productId/cartitems
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+          {
+            "quantity":1
+           }
+    ```
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+                  "Product": {
+                             "title":"newProduct04",
+                             "category":"production",
+                             "about": "very good",
+                             "description": "A Make 100 Product by GEMS."
+                             "price": "5000.00",
+                             "discount": "0.8",
+                             "inventory": "80",
+                              "imageUrl": "https://link.img",
+                              "style": "Modern",
+                              "color": "Black",
+                               "dimension": "10x12x23",
+                  },
+                   "User": {
+                                   "id": 1,
+                                   "name": "Superman",
+                                   "email": "john.smith@gmail.com",
+                                   "city": "Houston",
+                                   "state": "Texas",
+                                   "zipcode": "30392",
+                                }
+
+                  "userId": 1,
+                  "id": 1,
+                  "productId": 1,
+                  "quantity": 1,
+    }
+    ```
+*Error response: Couldn't find a Cartitem with the specified id
+  *Status Code: 404
+  *Headers:
+    *Content-Type: application/json
+  *Body:
+  ```json
+        {
+        "message": "Cartitem couldn't be found",
+        "statusCode": 404
+      }
+  ```
+*Error response: Only one user can back one project
+  *Status Code: 404
+  *Headers:
+    *Content-Type: application/json
+  *Body:
+  ```json
+  {
+   "message": "Validation Error",
+   "statusCode": 400
+  }
+  ```
+### PL6: Edit a cartitem (required)
+Updates and returns an existing Cartitem.
+* Require Authentication: true
+* Require proper authorization: Cartitem must belong to the current user
+* The only part that changes is the Cartitem Id
+* Request
+  * Method: PUT
+  * URL: /api/cartitems/:cartitemId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+         {
+                  "Product": {
+                             "title":"newProduct04",
+                             "category":"production",
+                             "about": "very good",
+                             "description": "A Make 100 Product by GEMS."
+                             "price": "5000.00",
+                             "discount": "0.8",
+                             "inventory": "80",
+                              "imageUrl": "https://link.img",
+                              "style": "Modern",
+                              "color": "Black",
+                               "dimension": "10x12x23",
+                  },
+                   "User": {
+                                   "id": 1,
+                                   "name": "Superman",
+                                   "email": "john.smith@gmail.com",
+                                   "city": "Houston",
+                                   "state": "Texas",
+                                   "zipcode": "30392",
+                                }
+
+                  "userId": 1,
+                  "id": 1,
+                  "productId": 1,
+                  "quantity": 1,
+        }
+    ```
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+      {
+                  "Product": {
+                             "title":"newProduct04",
+                             "category":"production",
+                             "about": "very good",
+                             "description": "A Make 100 Product by GEMS."
+                             "price": "5000.00",
+                             "discount": "0.8",
+                             "inventory": "80",
+                              "imageUrl": "https://link.img",
+                              "style": "Modern",
+                              "color": "Black",
+                               "dimension": "10x12x23",
+                  },
+                   "User": {
+                                   "id": 1,
+                                   "name": "Superman",
+                                   "email": "john.smith@gmail.com",
+                                   "city": "Houston",
+                                   "state": "Texas",
+                                   "zipcode": "30392",
+                                }
+
+                  "userId": 1,
+                  "id": 1,
+                  "productId": 1,
+                  "quantity": 1,
+      }
+    ```
+* Error Response: Cartitem Id did not exist
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "message": "Cartitem couldn't be found ",
+      "statusCode": 404
+    }
+    ```
+* Error response: Cartitem does not belong to current user
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+      ```json
+      {
+      "errors": [
+        "The cartitem is not belongs to the current user"
+       ],
+      "message": "Forbidden Error",
+      "statusCode": 403
+      }
+    ```
+* Error response: Couldn't find a Cartitem with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "message": "Cartitem couldn't be found",
+      "statusCode": 404
+    }
+    ```
+### PL7: Delete a cartitem (required)
+Deletes an existing Cartitem.
+* Require Authentication: true
+* Require proper authorization: Cartitem must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/cartitems/:cartitemId
+  * Body: none
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+* Error response: Couldn't find a Cartitem with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+    ```json
+    {
+      "message": "Cartitem couldn't be found",
+      "statusCode": 404
+    }
+    ```
