@@ -371,7 +371,7 @@ Returns the details of a project specified by its id.
     }
     ```
 
-### PR4-Create a Product  - // need to add end date validations like booking feature
+### PR4-Create a Product  - Done
 
 Creates and returns a new project.
 
